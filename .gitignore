@@ -1,0 +1,12 @@
+.vscode/.ascript-sync.json
+
+# 本地部署时下载的激活工具（40MB 二进制，不入库）
+tools/
+# 覆盖前备份的原文件
+*.bak
+# macOS / Python 杂物
+.DS_Store
+__pycache__/
+*.pyc
+Thumbs.db
+.idea/
