@@ -59,11 +59,45 @@ qishuiAScriptProject/
 └── .gitignore
 ```
 
+## AScript 安装与激活（详细）
+
+### 1. 下载安装（企业签 IPA，不在 App Store）
+
+- 手机用 **Safari** 打开官方文档页：`https://www.ascript.cn/docs/ios/download/app/`
+- 页面上有安装二维码，扫码即可；也可以直接下 IPA：
+
+| 版本 | 文件 | 说明 |
+| --- | --- | --- |
+| 4.0.01（2026-07-31） | `AScript-4001-yq.ipa` | 已签，优先装这个 |
+| 4.0.01（2026-07-31） | `AScript-4001-wq.ipa` | 未签，已签装不上或闪退时再用（需自签） |
+
+- 安装后首次打开会提示「未受信任的企业级开发者」，去 **设置 → 通用 → VPN 与设备管理**，找到对应企业级 App 点「信任」，再重新打开
+
+### 2. 信任与权限
+
+- 打开 AScript，按提示逐个授权（屏幕录制、辅助功能等），**不要一次性全拒绝**
+- 企业证书可能被苹果吊销（俗称"掉签"），表现为 App 图标灰掉或一开就闪退，等官网出新已签包重装即可
+
+### 3. 激活（免越狱，必须做一次）
+
+前置：**设置 → 隐私与安全性 → 开发者模式** 打开。
+
+1. USB 把 iPhone 连到 Windows，运行 `tools/ascript-ios-active-v4.3.exe`（官网下载：`https://airscript.oss-cn-hangzhou.aliyuncs.com/ios/active/ascript-ios-active-v4.3.exe`）
+2. 工具里能看到设备列表，点「激活」，等待提示成功
+3. 点手机上的 AScript，**如果闪退就再点，反复几次**，直到出现「为 XCTest 输入 iPhone 密码」
+4. 输入锁屏密码，屏幕出现 **Automation Running** 即激活成功，可拔线
+
+注意：**关机后激活失效**，每次重启手机都要重新连电脑激活一遍。
+
+### 4. 验证
+
+手机上保持 Automation Running，电脑浏览器访问 `http://<手机IP>:9096`，出现 **「AScript - Welcome」** 页面即代表手机端服务正常，可以开始传工程。
+
 ## 快速开始（Windows）
 
 ### 1. 手机端安装 AScript
 
-官网 `ascript.cn` 下载 IPA 安装，装完到 **设置 → 通用 → VPN 与设备管理** 信任企业级开发者。
+见上一节「AScript 安装与激活（详细）」，装完并激活到 Automation Running 再往下走。
 
 ### 2. 激活（每次重启手机都要重做）
 
@@ -169,6 +203,31 @@ http://<手机IP>:9096
 4. **等待超时**：`WAIT_AD_TIMEOUT` 太小会在广告还没播完时就判超时，连续 10 轮会误判成额度用完而退出；广告较长时建议调到 15 左右。
 5. **当日额度**：汽水音乐每日有广告领取上限，脚本连续 10 轮没领到会自动结束，不要反复空跑。
 6. **合规提示**：脚本通过自动看广告获取平台赠送权益，属于平台规则灰色地带，风控可能清零权益或限制账号，风险自负。
+
+## 用豆包一键部署（可直接复制）
+
+不想手动折腾的话，把下面这段整体复制发给豆包（电脑版 / 办公模式，需开启桌面接管权限），它会按步骤把环境搭好：
+
+```text
+帮我在我这台 Windows 电脑上部署「汽水音乐 iOS 自动化脚本」，仓库地址：
+https://github.com/nigt/qishuiAScriptProject-Windows
+
+我的环境：Windows 11，iPhone 的局域网 IP 是 【填写你的手机IP】，默认端口 9096。
+
+请按下面顺序做，遇到报错自己排查后继续，不要停在中间问我：
+1. 把仓库下载到 E:\qishuiAScriptProject，确认 __init__.py 和 res/img 下四张图都在。
+2. 改 .vscode/settings.json 里的 ascript.deviceId 为 "【手机IP】:9096"。
+3. 指导我装 AScript：用 Safari 打开 https://www.ascript.cn/docs/ios/download/app/ 装已签 IPA，
+   装完去 设置 → 通用 → VPN 与设备管理 信任企业级开发者，再打开 设置 → 隐私与安全性 → 开发者模式。
+4. 让我 USB 连手机，你帮我跑 tools/ascript-ios-active-v4.3.exe 激活，
+   直到手机出现 Automation Running。
+5. 用 http://【手机IP】:9096 的 Web IDE 新建工程 qishuiAScriptProject，
+   上传 __init__.py 和 res/img 四张图，然后运行。
+6. 如果 App 启动失败、找不到图标、领不到奖励，把日志贴出来逐条修。
+7. 最后告诉我：仓库在哪、工程传到手机哪一步、还缺什么前置条件。
+```
+
+> 提示：这段可以存成豆包的**快捷操作/常用指令**，以后换台电脑只要改里面的手机 IP 就能复用。
 
 ## 相关文档
 
